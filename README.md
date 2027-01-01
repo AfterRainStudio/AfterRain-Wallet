@@ -1,8 +1,10 @@
 # AfterRain-Wallet
 
-一款在 Android 上使用的本地卡包和记账应用，由 [雨后天晴](https://github.com/AfterRainStudio) 开发。
+一款**仿 Apple 钱包（Apple Wallet）界面与交互**的免费开源 Android 本地卡包与记账应用，由 [雨后天晴](https://github.com/AfterRainStudio) 开发。
 
 给常用卡片换上喜欢的卡面，长按拖动调整顺序。点开一张卡就能查看余额、记一笔收支，或记录一笔定存。
+
+本项目由开发者独立维护，与 Apple 无关联，不支持 Apple Pay 支付。
 
 ## 使用
 
