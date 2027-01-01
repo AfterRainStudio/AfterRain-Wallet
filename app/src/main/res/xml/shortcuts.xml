@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="before_removal" android:shortcutShortLabel="@string/backup_short">
+        <intent android:action="app.afterrain.wallet.BACKUP" android:targetPackage="app.afterrain.wallet" android:targetClass="app.afterrain.wallet.MainActivity"/>
+    </shortcut>
+</shortcuts>

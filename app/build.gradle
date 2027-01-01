@@ -1,0 +1,26 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+
+android {
+    namespace 'app.afterrain.wallet'
+    compileSdk 37
+    defaultConfig {
+        applicationId 'app.afterrain.wallet'
+        minSdk 28
+        targetSdk 35
+        versionCode 37
+        versionName '2.0.0'
+    }
+    buildFeatures { compose true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+kotlin { compilerOptions { jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17 } }
+dependencies {
+    implementation 'androidx.activity:activity-compose:1.12.4'
+    implementation 'androidx.compose.foundation:foundation:1.11.0'
+    implementation 'io.github.kyant0:backdrop:2.0.0'
+    implementation 'io.github.kyant0:shapes:1.2.0'
+}

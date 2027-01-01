@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<application android:allowBackup="false" android:label="AfterRain-Wallet" android:icon="@mipmap/launcher" android:theme="@style/WalletTheme" android:hardwareAccelerated="true" android:enableOnBackInvokedCallback="false">
+<activity android:name="app.afterrain.wallet.MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize" android:configChanges="uiMode|orientation|screenSize|keyboardHidden|smallestScreenSize">
+<meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts"/>
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity></application></manifest>
