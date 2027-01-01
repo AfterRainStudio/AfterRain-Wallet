@@ -54,7 +54,13 @@ Windows 下运行 `gradlew.bat :app:assembleDebug`。生成的测试包位于 `a
 - `Model.kt` 处理账本数据，`Savings.kt` 和 `Deposit.kt` 处理定存，`Trend.kt` 绘制净资产趋势。
 - 界面使用 Kotlin、Jetpack Compose、Backdrop 和 Shapes。开发过程中使用了 ChatGPT 和 Claude 辅助编程。
 
-反馈问题时请附上 Android 版本、应用版本和复现步骤。如需上传截图或录屏，请先遮挡个人资料和金额。
+## 问题反馈
+
+[📧 发送反馈邮件](mailto:sunxiaochuan1114514@gmail.com?subject=%5BAfterRain-Wallet%5D%20%E9%A1%B9%E7%9B%AE%E5%8F%8D%E9%A6%88) · `sunxiaochuan1114514@gmail.com`
+
+欢迎反馈 Bug 或提出建议。手动发邮件时，请在主题开头保留 **[AfterRain-Wallet]**，方便自动归类。
+
+遇到问题时，请写明手机型号、Android 版本、应用版本、复现步骤和实际表现。请勿发送完整卡号、验证码或账本备份，截图和录屏请先遮挡个人信息与金额。
 
 ## 支持项目
 
