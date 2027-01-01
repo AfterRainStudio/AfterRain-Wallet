@@ -6,9 +6,29 @@
 
 本项目由开发者独立维护，与 Apple 无关联，不支持 Apple Pay 支付。
 
+## 界面预览
+
+以下截图使用演示数据，点击图片可查看大图。
+
+| 钱包首页 | 卡片详情 | 记一笔 |
+| :---: | :---: | :---: |
+| [![钱包首页](docs/screenshots/wallet.webp)](docs/screenshots/wallet.webp) | [![卡片详情](docs/screenshots/card.webp)](docs/screenshots/card.webp) | [![记一笔](docs/screenshots/entry.webp)](docs/screenshots/entry.webp) |
+
+| 定期存款 | 添加定存 | 净资产趋势 |
+| :---: | :---: | :---: |
+| [![定期存款](docs/screenshots/deposits.webp)](docs/screenshots/deposits.webp) | [![添加定存](docs/screenshots/new-deposit.webp)](docs/screenshots/new-deposit.webp) | [![净资产趋势](docs/screenshots/assets.webp)](docs/screenshots/assets.webp) |
+
 ## 使用
 
 - **添加卡片**　点首页右上角的「＋」，选择并裁切卡面，填写名称和当前余额。建议使用不带完整卡号的图片。
+
+<details>
+<summary>查看添加卡片界面</summary>
+
+<a href="docs/screenshots/new-card.webp"><img src="docs/screenshots/new-card.webp" alt="添加卡片，选择卡面并填写名称及余额" width="300"></a>
+
+</details>
+
 - **记账**　点开卡片，选择「记账」。开启「同步余额」后，该笔收支会影响卡片余额。
 - **记录定存**　填写本金、存期和到期日。定存不会自动扣减卡片余额，请避免重复计入本金。
 - **查看趋势**　点首页「净资产」，按住七日折线查看每天的估算金额。折线按同步余额的交易推算，不包含手动调余额和定存变动。
