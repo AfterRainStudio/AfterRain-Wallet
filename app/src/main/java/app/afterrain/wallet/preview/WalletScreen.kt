@@ -156,7 +156,7 @@ private fun DeckCard(host: MainActivity, state: DeckState, id: Int, card: Card, 
         lifted -> 200f
         else -> state.order.indexOf(id).toFloat()
     }
-    val shape = remember { RoundedRectangle(12.dp) }
+    val shape = remember { androidx.compose.foundation.shape.RoundedCornerShape(12.dp) }
     Box(
         Modifier
             .zIndex(z)

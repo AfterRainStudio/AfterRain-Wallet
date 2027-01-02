@@ -215,7 +215,7 @@ class MainActivity:ComponentActivity(){
                 Triple("备份全部卡片",blue,{d.dismiss();export("卡包备份.json",pack(ordered()))}),
                 Triple("从备份恢复",blue,{d.dismiss();pick(21)})),WRAP_CONTENT,4)
             put(label("🔐 备份文件含余额和交易记录，未加密，请妥善保管。"))
-            put(text("🐾  作者 · 雨后天晴    2.0.0",14,sub,true).apply{gravity=Gravity.CENTER},dp(36),12)
+            put(text("🐾  作者 · 雨后天晴    2.0.1",14,sub,true).apply{gravity=Gravity.CENTER},dp(36),12)
             put(action("GitHub · AfterRainStudio") {
                 val url = "https://github.com/AfterRainStudio"
                 try {
@@ -277,7 +277,7 @@ class MainActivity:ComponentActivity(){
                             dec.setTargetSize(max(1,(size.width*f).toInt()),max(1,(size.height*f).toInt()))
                             dec.allocator=ImageDecoder.ALLOCATOR_SOFTWARE
                         }
-                        runOnUiThread{pending?.takeIf{it===draft}?.let{it.loading=false;it.invalid=false;it.picture=b;it.showName=false;it.preview?.setImageBitmap(b);it.preview?.reset();it.zoomBar?.progress=0;it.refresh?.invoke()}}
+                        runOnUiThread{pending?.takeIf{it===draft}?.let{it.loading=false;it.invalid=false;it.picture=b;it.showName=false;it.preview?.setImageBitmap(b);it.preview?.reset();it.refresh?.invoke()}}
                     }
                     23->{
                         val buf=if(exporting.startsWith("data:image/"))Base64.decode(exporting.substringAfter(','),0) else exporting.toByteArray()
@@ -316,18 +316,17 @@ class MainActivity:ComponentActivity(){
         var refresh:(()->Unit)?=null
         var baseline:String?=null
         val color=0xff243552.toInt()
-        var zoomBar:SeekBar?=null
         var name=original?.name?:""
         var balance=original?.bal?.toBigDecimal()?.movePointLeft(2)?.toPlainString()?:""
         var kind=original?.kind?:"银行卡"
     }
     inner class Crop:ImageView(this@MainActivity){
-        var zoom=1f;var x0=0f;var y0=0f;var sx=0f;var sy=0f
+        var x0=0f;var y0=0f;var sx=0f;var sy=0f
         init{scaleType=ScaleType.MATRIX;clipToOutline=true}
-        fun reset(){zoom=1f;x0=0f;y0=0f;update()}
+        fun reset(){x0=0f;y0=0f;update()}
         fun update(){
             val b=drawable?:return
-            val s=max(width.toFloat()/b.intrinsicWidth,height.toFloat()/b.intrinsicHeight)*zoom
+            val s=max(width.toFloat()/b.intrinsicWidth,height.toFloat()/b.intrinsicHeight)
             val w=max(0f,(b.intrinsicWidth*s-width)/2);val h=max(0f,(b.intrinsicHeight*s-height)/2)
             x0=x0.coerceIn(-w,w);y0=y0.coerceIn(-h,h)
             imageMatrix=Matrix().apply{setScale(s,s);postTranslate(x0-w,y0-h)}
@@ -370,15 +369,6 @@ class MainActivity:ComponentActivity(){
             setOnClickListener{if(!saving)choose()}
         }
         val change=action("更换卡面"){choose()}.apply{textSize=15f}
-        val slider=SeekBar(this).apply{
-            max=200;contentDescription="卡面缩放"
-            setOnSeekBarChangeListener(object:SeekBar.OnSeekBarChangeListener{
-                override fun onProgressChanged(b:SeekBar,p:Int,u:Boolean){preview.zoom=1f+p/100f;preview.update()}
-                override fun onStartTrackingTouch(b:SeekBar){}
-                override fun onStopTrackingTouch(b:SeekBar){}
-            })
-        }
-        d.zoomBar=slider
         val adjust=row().apply{
             put(change);put(text("拖动卡面调整位置",13,sub).apply{gravity=Gravity.END or Gravity.CENTER_VERTICAL},dp(48),0,1f)
         }
@@ -386,7 +376,6 @@ class MainActivity:ComponentActivity(){
             val picked=d.picture!=null
             empty.visibility=if(picked)View.GONE else View.VISIBLE
             adjust.visibility=if(picked)View.VISIBLE else View.GONE
-            slider.visibility=adjust.visibility
             prompt.text=if(d.loading)"读取中…" else "从相册选择卡面"
             named.visibility=if(d.showName)View.VISIBLE else View.GONE
             named.text=d.name.trim().ifBlank{d.kind}
@@ -400,7 +389,7 @@ class MainActivity:ComponentActivity(){
             if(d.picture==null){toast("卡面读取失败，请重新选图");d.invalid=true}
             preview.setImageBitmap(d.picture)
         }
-        fun state()=listOf(name.text,bal.text,d.kind,System.identityHashCode(d.picture),preview.zoom,preview.x0,preview.y0).joinToString("|")
+        fun state()=listOf(name.text,bal.text,d.kind,System.identityHashCode(d.picture),preview.x0,preview.y0).joinToString("|")
         if(d.baseline==null)d.baseline=state()
         refresh()
         dialog.present(if(d.index<0)"添加卡片" else "编辑卡片",{state()!=d.baseline},{
@@ -431,7 +420,6 @@ class MainActivity:ComponentActivity(){
             }
             put(face,(w/1.588f).roundToInt(),8)
             put(adjust,WRAP_CONTENT,2)
-            put(slider,dp(34))
             put(tileColumn(dialog.tile).apply{
                 put(formRow("名称",name));hairline(this)
                 put(formRow("余额（元）",bal,58))
